@@ -1,0 +1,1 @@
+este es un nuevo file para especificacion de la pagina 
