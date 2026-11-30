@@ -1,14 +1,265 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Document</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurora Navideña | Viajes de Invierno & Rutas Festivas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <footer>univalle 2026</footer>
-    <script src="script.js"></script> /script>
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Navegación -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">❄</span>
+        <span>Aurora<strong>Navideña</strong></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#destinos">Destinos</a>
+        <a href="#itinerario">Experiencia</a>
+        <a href="#calculadora">Presupuesto</a>
+        <a href="login.html" class="btn-nav">Portal Viajero</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Principal -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="badge">Temporada Festiva 2026</span>
+        <h1>Vive la magia de la <span>Navidad</span> alrededor del mundo</h1>
+        <p>
+          Rutas exclusivas hacia mercados invernales, cabañas alpinas bajo auroras boreales
+          y ciudades iluminadas con el espíritu navideño más auténtico.
+        </p>
+        <div class="hero-actions">
+          <a href="#destinos" class="btn-primary">Explorar Destinos</a>
+          <a href="login.html" class="btn-secondary">Gestionar Reserva</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <strong>+18</strong>
+            <span>Rutas Navideñas</span>
+          </div>
+          <div>
+            <strong>100%</strong>
+            <span>Todo Incluido</span>
+          </div>
+          <div>
+            <strong>4.9 ★</strong>
+            <span>Viajeros Felices</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="featured-tag">Destino Estrella</div>
+        <h3>Laponia & Rovaniemi, Finlandia</h3>
+        <p>Aldea oficial de Santa Claus, trineo con renos, cabaña con techo de cristal y cena de Nochebuena ártica.</p>
+        <ul class="featured-list">
+          <li>✓ 6 días / 5 noches en iglú térmico</li>
+          <li>✓ Tour nocturno de Auroras Boreales</li>
+          <li>✓ Vuelos y traslados privados incluidos</li>
+        </ul>
+        <div class="featured-footer">
+          <div>
+            <small>Desde</small>
+            <strong>$1,890 USD</strong>
+          </div>
+          <button class="btn-gold" onclick="seleccionarDestino('Laponia, Finlandia', 1890)">Cotizar Ruta</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de Destinos con Filtro -->
+  <section id="destinos" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="sub-label">Colección de Invierno</span>
+        <h2>Destinos Navideños Seleccionados</h2>
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="todos">Todos</button>
+          <button class="filter-btn" data-filter="nieve">Nieve & Auroras</button>
+          <button class="filter-btn" data-filter="mercados">Mercados Clásicos</button>
+          <button class="filter-btn" data-filter="america">América Festiva</button>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="destinos-grid">
+        <!-- Tarjeta 1 -->
+        <article class="card" data-category="mercados">
+          <div class="card-banner banner-viena">
+            <span class="card-pill">Mercados Clásicos</span>
+          </div>
+          <div class="card-body">
+            <h3>Viena & Salzburgo, Austria</h3>
+            <p>Conciertos de villancicos sinfónicos, mercados imperiales iluminados y chocolate caliente artesanal.</p>
+            <div class="card-meta">
+              <span>📅 20 – 27 Dic</span>
+              <strong>$1,450 USD</strong>
+            </div>
+            <button class="btn-card" onclick="seleccionarDestino('Viena & Salzburgo', 1450)">Elegir este viaje</button>
+          </div>
+        </article>
+
+        <!-- Tarjeta 2 -->
+        <article class="card" data-category="nieve">
+          <div class="card-banner banner-suiza">
+            <span class="card-pill">Nieve & Auroras</span>
+          </div>
+          <div class="card-body">
+            <h3>Zermatt & Tren Glacier Express</h3>
+            <p>Navidad en los Alpes Suizos con vista al Matterhorn, paseo en tren panorámico y refugio alpino.</p>
+            <div class="card-meta">
+              <span>📅 22 – 29 Dic</span>
+              <strong>$2,120 USD</strong>
+            </div>
+            <button class="btn-card" onclick="seleccionarDestino('Zermatt, Suiza', 2120)">Elegir este viaje</button>
+          </div>
+        </article>
+
+        <!-- Tarjeta 3 -->
+        <article class="card" data-category="america">
+          <div class="card-banner banner-ny">
+            <span class="card-pill">América Festiva</span>
+          </div>
+          <div class="card-body">
+            <h3>Nueva York & Rockefeller Center</h3>
+            <p>Patinaje sobre hielo bajo el árbol gigante, vitrinas navideñas de la Quinta Avenida y espectáculo en Broadway.</p>
+            <div class="card-meta">
+              <span>📅 19 – 26 Dic</span>
+              <strong>$1,380 USD</strong>
+            </div>
+            <button class="btn-card" onclick="seleccionarDestino('Nueva York, EE.UU.', 1380)">Elegir este viaje</button>
+          </div>
+        </article>
+
+        <!-- Tarjeta 4 -->
+        <article class="card" data-category="mercados">
+          <div class="card-banner banner-alsacia">
+            <span class="card-pill">Mercados Clásicos</span>
+          </div>
+          <div class="card-body">
+            <h3>Estrasburgo & Colmar, Francia</h3>
+            <p>La Capital de la Navidad en Alsacia: casas medievales decoradas, canales iluminados y gastronomía festiva.</p>
+            <div class="card-meta">
+              <span>📅 18 – 25 Dic</span>
+              <strong>$1,520 USD</strong>
+            </div>
+            <button class="btn-card" onclick="seleccionarDestino('Estrasburgo, Francia', 1520)">Elegir este viaje</button>
+          </div>
+        </article>
+
+        <!-- Tarjeta 5 -->
+        <article class="card" data-category="america">
+          <div class="card-banner banner-gramado">
+            <span class="card-pill">América Festiva</span>
+          </div>
+          <div class="card-body">
+            <h3>Gramado & Canela, Brasil</h3>
+            <p>El espectáculo Natal Luz más grande de Sudamérica con desfiles nocturnos, lagos musicales y arquitectura europea.</p>
+            <div class="card-meta">
+              <span>📅 21 – 27 Dic</span>
+              <strong>$890 USD</strong>
+            </div>
+            <button class="btn-card" onclick="seleccionarDestino('Gramado, Brasil', 890)">Elegir este viaje</button>
+          </div>
+        </article>
+
+        <!-- Tarjeta 6 -->
+        <article class="card" data-category="nieve">
+          <div class="card-banner banner-islandia">
+            <span class="card-pill">Nieve & Auroras</span>
+          </div>
+          <div class="card-body">
+            <h3>Reikiavik & Laguna Azul, Islandia</h3>
+            <p>Aguas termales rodeadas de nieve, cascadas congeladas y celebraciones tradicionales de Yule.</p>
+            <div class="card-meta">
+              <span>📅 23 – 30 Dic</span>
+              <strong>$1,980 USD</strong>
+            </div>
+            <button class="btn-card" onclick="seleccionarDestino('Reikiavik, Islandia', 1980)">Elegir este viaje</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Itinerario Destacado -->
+  <section id="itinerario" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="sub-label">Planificación Sin Estrés</span>
+        <h2>Así se vive tu Ruta Navideña</h2>
+      </div>
+      <div class="timeline-grid">
+        <div class="timeline-item">
+          <span class="step-num">01</span>
+          <h4>Bienvenida Festiva</h4>
+          <p>Recepción privada en el aeropuerto, traslado a hotel decorado y brindis caliente de bienvenida.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="step-num">02</span>
+          <h4>Mercados & Luces</h4>
+          <p>Recorrido guiado por plazas históricas, ferias navideñas artesanales y miradores nocturnos.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="step-num">03</span>
+          <h4>Cena de Nochebuena</h4>
+          <p>Banquete tradicional de gala con música en vivo, intercambio de recuerdos y vista panorámica.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simulador Rápido de Presupuesto -->
+  <section id="calculadora" class="section">
+    <div class="container">
+      <div class="quote-box">
+        <div>
+          <span class="sub-label">Cotizador Instantáneo</span>
+          <h2>Calcula tu Viaje Navideño</h2>
+          <p>Selecciona un destino en las tarjetas o ajusta el número de viajeros para ver el estimado al instante.</p>
+        </div>
+        <form class="quote-form" id="quote-form">
+          <div class="form-group">
+            <label for="destino-input">Destino seleccionado</label>
+            <input type="text" id="destino-input" value="Laponia, Finlandia" readonly />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="viajeros-input">Viajeros</label>
+              <input type="number" id="viajeros-input" min="1" max="10" value="2" />
+            </div>
+            <div class="form-group">
+              <label for="precio-base">Precio por persona (USD)</label>
+              <input type="number" id="precio-base" value="1890" readonly />
+            </div>
+          </div>
+          <div class="quote-result">
+            <span>Total Estimado (con descuento festivo 10%):</span>
+            <strong id="total-estimado">$3,402 USD</strong>
+          </div>
+          <a href="login.html" class="btn-primary full-width">Reservar en Portal Viajero →</a>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 <strong>Aurora Navideña</strong> — Programación Web I | Desarrollado por Carlos Condori</p>
+      <a href="login.html">Acceso Clientes</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
