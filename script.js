@@ -1,21 +1,21 @@
-// 1. Efecto de nieve suave en Canvas
+// 1. Nieve suave en Canvas
 const canvas = document.getElementById("snow-canvas");
 const ctx = canvas.getContext("2d");
 
 let width = (canvas.width = window.innerWidth);
 let height = (canvas.height = window.innerHeight);
 
-const flakes = Array.from({ length: 75 }, () => ({
+const flakes = Array.from({ length: 85 }, () => ({
   x: Math.random() * width,
   y: Math.random() * height,
-  r: Math.random() * 2.6 + 0.8,
-  speedY: Math.random() * 0.9 + 0.4,
+  r: Math.random() * 2.5 + 0.8,
+  speedY: Math.random() * 0.85 + 0.35,
   speedX: Math.random() * 0.6 - 0.3,
 }));
 
 function drawSnow() {
   ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+  ctx.fillStyle = "rgba(255, 255, 255, 0.68)";
   ctx.beginPath();
 
   for (const f of flakes) {
@@ -43,7 +43,7 @@ window.addEventListener("resize", () => {
 
 drawSnow();
 
-// 2. Filtro de destinos por categoría
+// 2. Filtro por categoría de destinos
 const filterButtons = document.querySelectorAll(".filter-btn");
 const cards = document.querySelectorAll(".card");
 
@@ -60,7 +60,7 @@ filterButtons.forEach((btn) => {
   });
 });
 
-// 3. Cotizador interactivo de viaje navideño
+// 3. Cotizador interactivo con 10% de descuento navideño
 const destinoInput = document.getElementById("destino-input");
 const viajerosInput = document.getElementById("viajeros-input");
 const precioBaseInput = document.getElementById("precio-base");

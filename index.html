@@ -3,14 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aurora Navideña | Viajes de Invierno & Rutas Festivas</title>
+  <title>Aurora Navideña | Gran Colección de Viajes & Navidad</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <canvas id="snow-canvas"></canvas>
+
+  <!-- Barra superior -->
+  <div class="top-banner">
+    <div class="container top-banner-inner">
+      <span>🎄 Cupos limitados para Navidad y Año Nuevo 2026 · 10% de descuento anticipado</span>
+      <a href="#calculadora">Calcular mi viaje →</a>
+    </div>
+  </div>
 
   <!-- Navegación -->
   <header class="navbar">
@@ -21,8 +29,10 @@
       </a>
       <nav class="nav-links">
         <a href="#destinos">Destinos</a>
-        <a href="#itinerario">Experiencia</a>
-        <a href="#calculadora">Presupuesto</a>
+        <a href="#experiencias">Experiencias</a>
+        <a href="#itinerario">Itinerario</a>
+        <a href="#galeria">Galería</a>
+        <a href="#faq">FAQ</a>
         <a href="login.html" class="btn-nav">Portal Viajero</a>
       </nav>
     </div>
@@ -32,60 +42,65 @@
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-text">
-        <span class="badge">Temporada Festiva 2026</span>
-        <h1>Vive la magia de la <span>Navidad</span> alrededor del mundo</h1>
+        <span class="badge">Edición Especial Invierno 2026</span>
+        <h1>Viajes inolvidables bajo la magia de la <span>Navidad</span></h1>
         <p>
-          Rutas exclusivas hacia mercados invernales, cabañas alpinas bajo auroras boreales
-          y ciudades iluminadas con el espíritu navideño más auténtico.
+          Descubre rutas diseñadas para vivir el invierno en su máximo esplendor: mercados europeos
+          iluminados, cabañas nevadas, trenes alpinos, gastronomía de temporada y cielos con
+          auroras boreales.
         </p>
         <div class="hero-actions">
-          <a href="#destinos" class="btn-primary">Explorar Destinos</a>
-          <a href="login.html" class="btn-secondary">Gestionar Reserva</a>
+          <a href="#destinos" class="btn-primary">Explorar 6 Rutas</a>
+          <a href="#calculadora" class="btn-secondary">Cotizar Ahora</a>
         </div>
         <div class="hero-stats">
           <div>
-            <strong>+18</strong>
-            <span>Rutas Navideñas</span>
+            <strong>+24</strong>
+            <span>Rutas Invernal & Festivas</span>
           </div>
           <div>
             <strong>100%</strong>
-            <span>Todo Incluido</span>
+            <span>Asistencia 24/7</span>
           </div>
           <div>
             <strong>4.9 ★</strong>
-            <span>Viajeros Felices</span>
+            <span>+1,800 Viajeros</span>
           </div>
         </div>
       </div>
 
-      <div class="hero-card">
-        <div class="featured-tag">Destino Estrella</div>
-        <h3>Laponia & Rovaniemi, Finlandia</h3>
-        <p>Aldea oficial de Santa Claus, trineo con renos, cabaña con techo de cristal y cena de Nochebuena ártica.</p>
-        <ul class="featured-list">
-          <li>✓ 6 días / 5 noches en iglú térmico</li>
-          <li>✓ Tour nocturno de Auroras Boreales</li>
-          <li>✓ Vuelos y traslados privados incluidos</li>
-        </ul>
-        <div class="featured-footer">
-          <div>
-            <small>Desde</small>
-            <strong>$1,890 USD</strong>
+      <div class="hero-showcase">
+        <img
+          src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1000&q=80"
+          alt="Decoración navideña iluminada de noche en invierno"
+          class="hero-img"
+        />
+        <div class="hero-card-overlay">
+          <span class="featured-tag">Ruta Destacada</span>
+          <h3>Rovaniemi & Laponia Ártica</h3>
+          <p>6 días / 5 noches · Aldea de Santa Claus, safari en trineo y avistamiento de auroras.</p>
+          <div class="featured-bottom">
+            <strong>Desde $1,890 USD</strong>
+            <button class="btn-gold" onclick="seleccionarDestino('Laponia & Rovaniemi, Finlandia', 1890)">
+              Seleccionar
+            </button>
           </div>
-          <button class="btn-gold" onclick="seleccionarDestino('Laponia, Finlandia', 1890)">Cotizar Ruta</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Sección de Destinos con Filtro -->
+  <!-- Destinos -->
   <section id="destinos" class="section">
     <div class="container">
       <div class="section-header">
-        <span class="sub-label">Colección de Invierno</span>
-        <h2>Destinos Navideños Seleccionados</h2>
+        <span class="sub-label">Catálogo de Temporada</span>
+        <h2>Destinos Navideños & Escapadas de Invierno</h2>
+        <p class="section-desc">
+          Filtra por estilo de viaje y haz clic en cualquier destino para cargar su tarifa en el cotizador.
+        </p>
         <div class="filter-bar">
-          <button class="filter-btn active" data-filter="todos">Todos</button>
+          <button class="filter-btn active" data-filter="todos">Todos los Destinos</button>
           <button class="filter-btn" data-filter="nieve">Nieve & Auroras</button>
           <button class="filter-btn" data-filter="mercados">Mercados Clásicos</button>
           <button class="filter-btn" data-filter="america">América Festiva</button>
@@ -93,170 +108,319 @@
       </div>
 
       <div class="cards-grid" id="destinos-grid">
-        <!-- Tarjeta 1 -->
         <article class="card" data-category="mercados">
-          <div class="card-banner banner-viena">
+          <div class="card-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=900&q=80"
+              alt="Mercado navideño iluminado en Viena"
+            />
             <span class="card-pill">Mercados Clásicos</span>
           </div>
           <div class="card-body">
             <h3>Viena & Salzburgo, Austria</h3>
-            <p>Conciertos de villancicos sinfónicos, mercados imperiales iluminados y chocolate caliente artesanal.</p>
+            <p>Plazas imperiales con luces doradas, música clásica en vivo, puestos artesanales y chocolate caliente.</p>
+            <div class="card-features">
+              <span>✈ Vuelo + Hotel 4★</span>
+              <span>🎄 Tour de Mercados</span>
+            </div>
             <div class="card-meta">
-              <span>📅 20 – 27 Dic</span>
+              <span>7 Días / 6 Noches</span>
               <strong>$1,450 USD</strong>
             </div>
-            <button class="btn-card" onclick="seleccionarDestino('Viena & Salzburgo', 1450)">Elegir este viaje</button>
+            <button class="btn-card" onclick="seleccionarDestino('Viena & Salzburgo, Austria', 1450)">
+              Cotizar este destino
+            </button>
           </div>
         </article>
 
-        <!-- Tarjeta 2 -->
         <article class="card" data-category="nieve">
-          <div class="card-banner banner-suiza">
+          <div class="card-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=900&q=80"
+              alt="Montañas nevadas en los Alpes suizos"
+            />
             <span class="card-pill">Nieve & Auroras</span>
           </div>
           <div class="card-body">
-            <h3>Zermatt & Tren Glacier Express</h3>
-            <p>Navidad en los Alpes Suizos con vista al Matterhorn, paseo en tren panorámico y refugio alpino.</p>
+            <h3>Zermatt & Alpes Suizos</h3>
+            <p>Pueblos de montaña cubiertos de nieve, vistas alpinas inolvidables y descanso junto a chimenea.</p>
+            <div class="card-features">
+              <span>🏔 Mirador Alpino</span>
+              <span>🚆 Pase Tren Panorámico</span>
+            </div>
             <div class="card-meta">
-              <span>📅 22 – 29 Dic</span>
+              <span>8 Días / 7 Noches</span>
               <strong>$2,120 USD</strong>
             </div>
-            <button class="btn-card" onclick="seleccionarDestino('Zermatt, Suiza', 2120)">Elegir este viaje</button>
+            <button class="btn-card" onclick="seleccionarDestino('Zermatt & Alpes Suizos', 2120)">
+              Cotizar este destino
+            </button>
           </div>
         </article>
 
-        <!-- Tarjeta 3 -->
         <article class="card" data-category="america">
-          <div class="card-banner banner-ny">
+          <div class="card-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80"
+              alt="Arquitectura iluminada en temporada festiva"
+            />
             <span class="card-pill">América Festiva</span>
           </div>
           <div class="card-body">
-            <h3>Nueva York & Rockefeller Center</h3>
-            <p>Patinaje sobre hielo bajo el árbol gigante, vitrinas navideñas de la Quinta Avenida y espectáculo en Broadway.</p>
+            <h3>Nueva York Navideña, EE.UU.</h3>
+            <p>Grandes árboles iluminados, avenidas festivas, espectáculos de invierno y recorridos urbanos guiados.</p>
+            <div class="card-features">
+              <span>🏙 City Tour Nocturno</span>
+              <span>⛸ Pista de Hielo</span>
+            </div>
             <div class="card-meta">
-              <span>📅 19 – 26 Dic</span>
+              <span>7 Días / 6 Noches</span>
               <strong>$1,380 USD</strong>
             </div>
-            <button class="btn-card" onclick="seleccionarDestino('Nueva York, EE.UU.', 1380)">Elegir este viaje</button>
+            <button class="btn-card" onclick="seleccionarDestino('Nueva York Navideña, EE.UU.', 1380)">
+              Cotizar este destino
+            </button>
           </div>
         </article>
 
-        <!-- Tarjeta 4 -->
         <article class="card" data-category="mercados">
-          <div class="card-banner banner-alsacia">
+          <div class="card-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1482517967837-2b3b89464467?auto=format&fit=crop&w=900&q=80"
+              alt="Luces y adornos navideños en calle histórica"
+            />
             <span class="card-pill">Mercados Clásicos</span>
           </div>
           <div class="card-body">
             <h3>Estrasburgo & Colmar, Francia</h3>
-            <p>La Capital de la Navidad en Alsacia: casas medievales decoradas, canales iluminados y gastronomía festiva.</p>
+            <p>Calles de cuento, fachadas decoradas con esferas y guirnaldas, y ambiente tradicional alsaciano.</p>
+            <div class="card-features">
+              <span>✨ Ruta de Fachadas</span>
+              <span>🍷 Degustación Local</span>
+            </div>
             <div class="card-meta">
-              <span>📅 18 – 25 Dic</span>
+              <span>7 Días / 6 Noches</span>
               <strong>$1,520 USD</strong>
             </div>
-            <button class="btn-card" onclick="seleccionarDestino('Estrasburgo, Francia', 1520)">Elegir este viaje</button>
+            <button class="btn-card" onclick="seleccionarDestino('Estrasburgo & Colmar, Francia', 1520)">
+              Cotizar este destino
+            </button>
           </div>
         </article>
 
-        <!-- Tarjeta 5 -->
         <article class="card" data-category="america">
-          <div class="card-banner banner-gramado">
+          <div class="card-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1544273677-c433136021d4?auto=format&fit=crop&w=900&q=80"
+              alt="Esferas y luces navideñas brillantes"
+            />
             <span class="card-pill">América Festiva</span>
           </div>
           <div class="card-body">
             <h3>Gramado & Canela, Brasil</h3>
-            <p>El espectáculo Natal Luz más grande de Sudamérica con desfiles nocturnos, lagos musicales y arquitectura europea.</p>
+            <p>Desfiles de luces, espectáculos musicales al aire libre y paisajes serranos con encanto navideño.</p>
+            <div class="card-features">
+              <span>🎆 Desfile de Luces</span>
+              <span>🌲 Bosques Serranos</span>
+            </div>
             <div class="card-meta">
-              <span>📅 21 – 27 Dic</span>
+              <span>6 Días / 5 Noches</span>
               <strong>$890 USD</strong>
             </div>
-            <button class="btn-card" onclick="seleccionarDestino('Gramado, Brasil', 890)">Elegir este viaje</button>
+            <button class="btn-card" onclick="seleccionarDestino('Gramado & Canela, Brasil', 890)">
+              Cotizar este destino
+            </button>
           </div>
         </article>
 
-        <!-- Tarjeta 6 -->
         <article class="card" data-category="nieve">
-          <div class="card-banner banner-islandia">
+          <div class="card-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=900&q=80"
+              alt="Aurora boreal en cielo nocturno invernal"
+            />
             <span class="card-pill">Nieve & Auroras</span>
           </div>
           <div class="card-body">
-            <h3>Reikiavik & Laguna Azul, Islandia</h3>
-            <p>Aguas termales rodeadas de nieve, cascadas congeladas y celebraciones tradicionales de Yule.</p>
+            <h3>Reikiavik & Cielo Boreal, Islandia</h3>
+            <p>Cacería fotográfica de auroras boreales, aguas termales vaporosas y glaciares bajo estrellas.</p>
+            <div class="card-features">
+              <span>🌌 Caza de Auroras</span>
+              <span>♨ Aguas Termales</span>
+            </div>
             <div class="card-meta">
-              <span>📅 23 – 30 Dic</span>
+              <span>7 Días / 6 Noches</span>
               <strong>$1,980 USD</strong>
             </div>
-            <button class="btn-card" onclick="seleccionarDestino('Reikiavik, Islandia', 1980)">Elegir este viaje</button>
+            <button class="btn-card" onclick="seleccionarDestino('Reikiavik & Cielo Boreal, Islandia', 1980)">
+              Cotizar este destino
+            </button>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Itinerario Destacado -->
-  <section id="itinerario" class="section section-alt">
+  <!-- Experiencias Extendidas -->
+  <section id="experiencias" class="section section-alt">
     <div class="container">
       <div class="section-header">
-        <span class="sub-label">Planificación Sin Estrés</span>
-        <h2>Así se vive tu Ruta Navideña</h2>
+        <span class="sub-label">Momentos Únicos</span>
+        <h2>Experiencias Incluidas en Cada Viaje</h2>
+        <p class="section-desc">
+          Cada itinerario está pensado para combinar descanso, aventura invernal y tradición navideña.
+        </p>
+      </div>
+
+      <div class="exp-grid">
+        <div class="exp-card">
+          <img
+            src="https://images.unsplash.com/photo-1576919228236-a097c32a5cd4?auto=format&fit=crop&w=900&q=80"
+            alt="Detalles navideños y bebidas calientes de invierno"
+          />
+          <div class="exp-content">
+            <h3>Sabores & Tradición de Temporada</h3>
+            <p>
+              Disfruta de bebidas especiadas calientes, postres artesanales, cenas festivas de gala y
+              encuentros culturales pensados para celebrar en familia o en pareja.
+            </p>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <img
+            src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=900&q=80"
+            alt="Carretera escénica de viaje en invierno"
+          />
+          <div class="exp-content">
+            <h3>Rutas Panorámicas & Traslados Privados</h3>
+            <p>
+              Recorre caminos escénicos, miradores de montaña y centros históricos con logística
+              organizada, guías locales y tiempos libres para fotografiar cada instante.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Itinerario de 4 Etapas -->
+  <section id="itinerario" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="sub-label">Cómo Funciona</span>
+        <h2>Tu Ruta Navideña Paso a Paso</h2>
       </div>
       <div class="timeline-grid">
         <div class="timeline-item">
           <span class="step-num">01</span>
-          <h4>Bienvenida Festiva</h4>
-          <p>Recepción privada en el aeropuerto, traslado a hotel decorado y brindis caliente de bienvenida.</p>
+          <h4>Llegada & Check-In</h4>
+          <p>Recepción en destino, traslado cómodo al hotel y entrega de tu guía impresa de rutas y horarios.</p>
         </div>
         <div class="timeline-item">
           <span class="step-num">02</span>
-          <h4>Mercados & Luces</h4>
-          <p>Recorrido guiado por plazas históricas, ferias navideñas artesanales y miradores nocturnos.</p>
+          <h4>Mercados & Paseos</h4>
+          <p>Recorridos por plazas iluminadas, ferias navideñas, artesanías locales y miradores invernales.</p>
         </div>
         <div class="timeline-item">
           <span class="step-num">03</span>
-          <h4>Cena de Nochebuena</h4>
-          <p>Banquete tradicional de gala con música en vivo, intercambio de recuerdos y vista panorámica.</p>
+          <h4>Noche Especial</h4>
+          <p>Cena navideña o actividad nocturna destacada con música de temporada y ambiente festivo.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="step-num">04</span>
+          <h4>Recuerdos & Regreso</h4>
+          <p>Mañana libre para compras de último minuto, fotos finales y traslado puntual hacia el retorno.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Simulador Rápido de Presupuesto -->
+  <!-- Galería de Inspiración -->
+  <section id="galeria" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="sub-label">Postales de Invierno</span>
+        <h2>Galería Visual Navideña</h2>
+      </div>
+      <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80" alt="Luces de Navidad" />
+        <img src="https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=800&q=80" alt="Mercado navideño" />
+        <img src="https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=800&q=80" alt="Nieve en montaña" />
+        <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=800&q=80" alt="Aurora boreal" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Cotizador -->
   <section id="calculadora" class="section">
     <div class="container">
       <div class="quote-box">
         <div>
-          <span class="sub-label">Cotizador Instantáneo</span>
-          <h2>Calcula tu Viaje Navideño</h2>
-          <p>Selecciona un destino en las tarjetas o ajusta el número de viajeros para ver el estimado al instante.</p>
+          <span class="sub-label">Cotizador Rápido</span>
+          <h2>Calcula el Estimado de tu Viaje</h2>
+          <p>
+            Elige cualquier destino en las tarjetas superiores o cambia la cantidad de viajeros para
+            calcular tu estimado con el 10% de promoción navideña aplicado.
+          </p>
         </div>
         <form class="quote-form" id="quote-form">
           <div class="form-group">
             <label for="destino-input">Destino seleccionado</label>
-            <input type="text" id="destino-input" value="Laponia, Finlandia" readonly />
+            <input type="text" id="destino-input" value="Laponia & Rovaniemi, Finlandia" readonly />
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label for="viajeros-input">Viajeros</label>
-              <input type="number" id="viajeros-input" min="1" max="10" value="2" />
+              <label for="viajeros-input">Número de viajeros</label>
+              <input type="number" id="viajeros-input" min="1" max="15" value="2" />
             </div>
             <div class="form-group">
-              <label for="precio-base">Precio por persona (USD)</label>
+              <label for="precio-base">Tarifa base por persona (USD)</label>
               <input type="number" id="precio-base" value="1890" readonly />
             </div>
           </div>
           <div class="quote-result">
-            <span>Total Estimado (con descuento festivo 10%):</span>
+            <span>Total estimado (10% off):</span>
             <strong id="total-estimado">$3,402 USD</strong>
           </div>
-          <a href="login.html" class="btn-primary full-width">Reservar en Portal Viajero →</a>
+          <a href="login.html" class="btn-primary full-width">Continuar al Portal del Viajero →</a>
         </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas Frecuentes -->
+  <section id="faq" class="section section-alt">
+    <div class="container faq-container">
+      <div class="section-header">
+        <span class="sub-label">Dudas Comunes</span>
+        <h2>Preguntas Frecuentes</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>¿Qué incluye cada paquete navideño?</summary>
+          <p>Incluye alojamiento seleccionado, itinerario base, traslados programados y asistencia durante el viaje según la ruta elegida.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Puedo modificar la cantidad de viajeros antes de confirmar?</summary>
+          <p>Sí, puedes ajustar el número de personas en el cotizador y revisar tu acceso desde el Portal del Viajero.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Funciona este sitio en celulares y tablets?</summary>
+          <p>Sí, el diseño está adaptado de forma responsiva para verse ordenado en escritorio, tablet y teléfono móvil.</p>
+        </details>
       </div>
     </div>
   </section>
 
   <footer class="footer">
     <div class="container footer-content">
-      <p>© 2026 <strong>Aurora Navideña</strong> — Programación Web I | Desarrollado por Carlos Condori</p>
-      <a href="login.html">Acceso Clientes</a>
+      <p>© 2026 <strong>Aurora Navideña</strong> — Programación Web I · Proyecto de Carlos Condori</p>
+      <div class="footer-links">
+        <a href="#destinos">Destinos</a>
+        <a href="#calculadora">Cotizador</a>
+        <a href="login.html">Portal Viajero</a>
+      </div>
     </div>
   </footer>
 
